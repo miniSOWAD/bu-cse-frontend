@@ -1,17 +1,10 @@
 @import "tailwindcss";
 
+/* light/dark surface tokens you already had */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +12,29 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tailwind v4: define design tokens with @theme */
+@theme inline {
+  /* fonts */
+  --font-sans: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial;
+  --font-mono: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* BU brand colors -> utilities like bg-bu-600, text-bu-400, etc. */
+  --color-bu-50:  #dff2eb;
+  --color-bu-200: #b9e5e8;
+  --color-bu-400: #7ab2d3;
+  --color-bu-600: #4a628a;
+  /* optional DEFAULT so `bg-bu` works */
+  --color-bu: var(--color-bu-600);
+
+  /* custom shadow -> `shadow-soft` */
+  --shadow-soft: 0 10px 30px -12px rgba(74,98,138,0.35);
+}
+
+/* Base element styles */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
 }
